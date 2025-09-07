@@ -1,0 +1,207 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0c3fc 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.recipe-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(60, 30, 90, 0.15);
+    max-width: 420px;
+    width: 100%;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+    animation: fadeIn 1.2s cubic-bezier(.4,0,.2,1);
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.recipe-title {
+    font-size: 2rem;
+    color: #5a189a;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+.recipe-image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.recipe-image {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(90, 24, 154, 0.08);
+    transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+}
+.recipe-image:hover {
+    transform: scale(1.04) rotate(-2deg);
+}
+.recipe-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: #6c3483;
+    margin-bottom: 0.5rem;
+}
+.toggle-btn {
+    background: #9d4edd;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+    transition: background 0.3s;
+}
+.toggle-btn:hover {
+    background: #7b2ff2;
+}
+.collapsible {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(.4,0,.2,1), padding 0.4s;
+    background: #f3e9ff;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+}
+.collapsible.open {
+    max-height: 400px;
+    padding: 0.7rem 1rem 0.7rem 1rem;
+}
+.ingredients-list li, .steps-list li {
+    padding: 0.4rem 0;
+    font-size: 1rem;
+    color: #22223b;
+    border-bottom: 1px solid #e0c3fc;
+    transition: background 0.3s, color 0.3s, text-decoration 0.3s;
+    cursor: pointer;
+}
+.ingredients-list li:last-child, .steps-list li:last-child {
+    border-bottom: none;
+}
+.ingredients-list li:hover, .steps-list li:hover {
+    background: #e0c3fc;
+    color: #5a189a;
+    text-decoration: underline wavy #7b2ff2 2px;
+}
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+}
+.start-btn, .next-btn {
+    background: #43b0f1;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    transition: background 0.3s;
+}
+.start-btn:hover, .next-btn:hover {
+    background: #1e6091;
+}
+.next-btn:disabled {
+    background: #b5b5b5;
+    cursor: not-allowed;
+}
+.progress-bar-container {
+    width: 100%;
+    background: #e0c3fc;
+    border-radius: 8px;
+    height: 16px;
+    margin: 0.5rem 0;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #43b0f1 0%, #7b2ff2 100%);
+    border-radius: 8px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+.timer {
+    font-size: 1.1rem;
+    color: #5a189a;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: #f3e9ff;
+    border-radius: 6px;
+    padding: 0.2rem 0.7rem;
+    margin-top: 0.2rem;
+    min-width: 60px;
+    text-align: center;
+}
+.print-btn {
+    background: #fff;
+    color: #7b2ff2;
+    border: 2px solid #7b2ff2;
+    border-radius: 8px;
+    padding: 0.4rem 1.2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 0.7rem;
+    transition: background 0.3s, color 0.3s;
+}
+.print-btn:hover {
+    background: #7b2ff2;
+    color: #fff;
+}
+@media (max-width: 600px) {
+    .recipe-card {
+        max-width: 98vw;
+        padding: 1rem 0.3rem 1rem 0.3rem;
+    }
+    .recipe-title {
+        font-size: 1.3rem;
+    }
+    .recipe-image {
+        max-width: 98vw;
+    }
+    .progress-bar-container {
+        height: 12px;
+    }
+    .timer {
+        font-size: 1rem;
+    }
+}
+@media print {
+    body {
+        background: #fff;
+    }
+    .recipe-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        padding: 1rem;
+        max-width: 100vw;
+    }
+    .toggle-btn, .start-btn, .next-btn, .print-btn, .progress-section, .timer, .progress-bar-container {
+        display: none !important;
+    }
+    .collapsible, .collapsible.open {
+        max-height: none !important;
+        padding: 0 !important;
+        background: none !important;
+    }
+}
